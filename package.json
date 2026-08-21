@@ -1,0 +1,37 @@
+{
+  "name": "riviera-coast-watch",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run lint && npm run build",
+    "check:sources": "node scripts/check-sources.mjs"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.11.0",
+    "maplibre-gl": "^6.4.1",
+    "next": "16.3.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "recharts": "^3.10.1",
+    "suncalc": "^2.0.1",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@netlify/plugin-nextjs": "^5.15.13",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/suncalc": "^1.9.2",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.1",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  },
+  "description": "Central de monitoramento costeiro ao vivo para a Riviera de São Lourenço, Bertioga (SP)."
+}

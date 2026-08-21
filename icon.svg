@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Riviera Coast Watch">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b2b38"/>
+      <stop offset="1" stop-color="#05121a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#sea)"/>
+  <circle cx="256" cy="256" r="176" fill="none" stroke="#3fc0d6" stroke-width="14" opacity="0.35"/>
+  <path d="M256 96v128M256 96l40 34M256 96l-40 34" fill="none" stroke="#3fc0d6" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 320c48 0 48-44 96-44s48 44 96 44 48-44 96-44 48 44 96 44" fill="none" stroke="#3fc0d6" stroke-width="26" stroke-linecap="round"/>
+  <path d="M64 392c48 0 48-44 96-44s48 44 96 44 48-44 96-44 48 44 96 44" fill="none" stroke="#3fc0d6" stroke-width="20" stroke-linecap="round" opacity="0.55"/>
+</svg>

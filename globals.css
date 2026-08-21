@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Riviera Coast Watch — chart-room palette.
+  Cool paper for daylight, deep-water ink at night; one accent (sea-lane cyan)
+  reserved for live instrumentation, plus a four-step status ramp.
+*/
+:root {
+  --bg: #eef2f4;
+  --bg-elevated: #e4eaee;
+  --surface: #ffffff;
+  --surface-2: #f6f9fa;
+  --line: #cdd9df;
+  --line-strong: #a9bcc6;
+  --text: #071820;
+  --muted: #4d6a78;
+  --accent: #0e7f96;
+  --accent-soft: #d5eef3;
+  --status-normal: #2e8f5b;
+  --status-attention: #b9821f;
+  --status-elevated: #c25f21;
+  --status-severe: #b8322c;
+  --grid: rgba(7, 24, 32, 0.08);
+}
+
+.dark {
+  --bg: #05121a;
+  --bg-elevated: #081b25;
+  --surface: #0c2029;
+  --surface-2: #102a35;
+  --line: #1b3d4c;
+  --line-strong: #2a586b;
+  --text: #e6f1f5;
+  --muted: #8ba7b4;
+  --accent: #3fc0d6;
+  --accent-soft: #0d3540;
+  --status-normal: #45b378;
+  --status-attention: #e0a93b;
+  --status-elevated: #e2793b;
+  --status-severe: #e0554e;
+  --grid: rgba(230, 241, 245, 0.07);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-normal: var(--status-normal);
+  --color-attention: var(--status-attention);
+  --color-elevated: var(--status-elevated);
+  --color-severe: var(--status-severe);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", "JetBrains Mono", Menlo, Consolas,
+    monospace;
+}
+
+html {
+  color-scheme: light;
+}
+
+.dark html,
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+@layer components {
+  .card {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+
+  .card-quiet {
+    background-color: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  /* Instrument labels: small, wide-tracked, uppercase. */
+  .eyebrow {
+    font-size: 10px;
+    line-height: 1.2;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .readout {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  .hairline {
+    border-color: var(--line);
+  }
+
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+}
+
+/* Status ramp available as plain classes for text alternatives. */
+.status-normal { color: var(--status-normal); }
+.status-attention { color: var(--status-attention); }
+.status-elevated { color: var(--status-elevated); }
+.status-severe { color: var(--status-severe); }
+
+.bg-status-normal { background-color: var(--status-normal); }
+.bg-status-attention { background-color: var(--status-attention); }
+.bg-status-elevated { background-color: var(--status-elevated); }
+.bg-status-severe { background-color: var(--status-severe); }
+
+@keyframes rcw-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.alert-pulse {
+  animation: rcw-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert-pulse {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+.maplibregl-map {
+  font-family: var(--font-sans) !important;
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 10px !important;
+}

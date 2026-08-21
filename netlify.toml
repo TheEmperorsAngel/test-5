@@ -1,0 +1,45 @@
+# Riviera Coast Watch — configuração de deploy no Netlify
+#
+# O app é Next.js com renderização no servidor e rotas de API: ele NÃO é um
+# site estático. O runtime oficial do Next.js no Netlify converte as rotas em
+# funções automaticamente — por isso o plugin abaixo é obrigatório e por isso
+# arrastar uma pasta na interface do Netlify não funciona (veja o README).
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # O build não faz nenhuma chamada externa: todas as rotas são force-dynamic.
+  NEXT_TELEMETRY_DISABLED = "1"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# Service worker: sempre revalidado, senão o app fica preso a uma versão antiga.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Service-Worker-Allowed = "/"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+    Content-Type = "application/manifest+json; charset=utf-8"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(self), camera=(), microphone=(), payment=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+# Deploy previews não devem ser indexados.
+[context.deploy-preview]
+  [context.deploy-preview.environment]
+    ROBOTS_NOINDEX = "true"
